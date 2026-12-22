@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Pembelajaran - EduDigest</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f3f7fc;
+            color: #26364a;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .judul {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .judul h1 {
+            color: #2865b8;
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .judul p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .hasil {
+            background: white;
+            padding: 35px 30px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px #0000000c;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .hasil-label {
+            color: #617086;
+            font-size: 15px;
+        }
+
+        .kategori {
+            color: #2865b8;
+            font-size: 27px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .probabilitas {
+            color: #617086;
+            font-size: 14px;
+        }
+
+        .rekomendasi {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000c;
+            margin-bottom: 25px;
+            border-left: 5px solid #3978d4;
+        }
+
+        .rekomendasi h2 {
+            color: #3978d4;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .rekomendasi p {
+            color: #52677f;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .aksi {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .tombol {
+            display: inline-block;
+            background: #3978d4;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .tombol:hover {
+            background: #2d62b0;
+            transform: translateY(-2px);
+        }
+
+        .tombol-sekunder {
+            background: #eaf1fa;
+            color: #3978d4;
+        }
+
+        .tombol-sekunder:hover {
+            background: #dce9fa;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 25px auto;
+            }
+
+            .hasil {
+                padding: 25px 18px;
+            }
+
+            .kategori {
+                font-size: 23px;
+            }
+
+            .judul h1 {
+                font-size: 24px;
+            }
+
+            .aksi {
+                flex-direction: column;
+            }
+
+            .tombol {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER DAN NAVIGASI -->
+    <header>
+        <div class="identitas">
+            <h2>EduDigest</h2>
+            <p>Media Pembelajaran Adaptif Ilmu Pengetahuan Alam (IPA)</p>
+        </div>
+
+        <nav>
+            <a href="/">Beranda</a>
+            <a href="/materi">Materi</a>
+            <a href="/kuis">Kuis</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- JUDUL HALAMAN -->
+        <section class="judul">
+            <h1>Hasil Pembelajaran</h1>
+            <p>Hasil evaluasi penguasaan materi sistem pencernaan manusia</p>
+        </section>
+
+        <!-- HASIL PREDIKSI -->
+        <section class="hasil">
+            <p class="hasil-label">Kategori Penguasaan Materi Kamu</p>
+
+            <div class="kategori">
+                {{ kategori }}
+            </div>
+
+            <p class="probabilitas">
+                Probabilitas prediksi model: {{ probabilitas }}%
+            </p>
+        </section>
+
+        <!-- REKOMENDASI PEMBELAJARAN -->
+        <section class="rekomendasi">
+            <h2>Rekomendasi Pembelajaran</h2>
+            <p>{{ rekomendasi }}</p>
+        </section>
+
+        <!-- TOMBOL AKSI -->
+        <div class="aksi">
+
+            {% if kategori == 'Mahir' %}
+
+                <a href="/kuis" class="tombol">
+                    Coba Kuis Kembali
+                </a>
+
+                <a href="{{ url_for('riwayat_jawaban') }}" class="tombol">
+                    Lihat Riwayat Jawaban
+                </a>
+
+            {% else %}
+
+                <a href="{{ link_rekomendasi }}" class="tombol">
+                    Pelajari Rekomendasi
+                </a>
+
+                <a href="/kuis" class="tombol tombol-sekunder">
+                    Kembali ke Kuis
+                </a>
+
+                <a href="{{ url_for('riwayat_jawaban') }}" class="tombol tombol-sekunder">
+                    Lihat Riwayat Jawaban
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+    <footer>
+        EduDigest | Sistem Pembelajaran Adaptif IPA Kelas VIII
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Sistem Pencernaan - EduDigest</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS Header Bersama -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f3f7fc;
+            color: #26364a;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .intro, .question {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px #0000000c;
+        }
+
+        .intro h2 {
+            color: #3978d4;
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .progress {
+            height: 9px;
+            background: #e1e8f2;
+            border-radius: 10px;
+            margin-top: 18px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: #20b8d2;
+            transition: 0.3s;
+        }
+
+        #progressText {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #617086;
+        }
+
+        .question h3 {
+            margin-bottom: 18px;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.7;
+        }
+
+        .option {
+            display: block;
+            padding: 12px 14px;
+            margin: 9px 0;
+            border: 1px solid #dce4ef;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 1.6;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            background: #eef5ff;
+            border-color: #3978d4;
+        }
+
+        .option input {
+            margin-right: 10px;
+            accent-color: #3978d4;
+        }
+
+        .option:has(input:checked) {
+            background: #eef5ff;
+            border-color: #3978d4;
+        }
+
+        .submit-area {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        button {
+            background: #3978d4;
+            color: white;
+            border: none;
+            padding: 13px 27px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #2d62b0;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 25px auto;
+            }
+
+            .intro, .question {
+                padding: 20px;
+            }
+
+            .question h3 {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER DAN NAVIGASI -->
+    <header>
+        <div class="identitas">
+            <h2>EduDigest</h2>
+            <p>Media Pembelajaran Adaptif Ilmu Pengetahuan Alam (IPA)</p>
+        </div>
+
+        <nav>
+            <a href="/">Beranda</a>
+            <a href="/materi">Materi</a>
+            <a href="/kuis" class="aktif">Kuis</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- PENGANTAR KUIS -->
+        <section class="intro">
+            <h2>Kuis Sistem Pencernaan Manusia</h2>
+
+            <p>
+                Jawablah 10 pertanyaan berikut berdasarkan materi
+                Sistem Pencernaan Manusia. Pilih satu jawaban yang
+                menurutmu paling tepat pada setiap pertanyaan.
+            </p>
+
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <p id="progressText">0 dari 10 soal dijawab</p>
+        </section>
+
+        <!-- FORM KUIS -->
+        <form action="{{ url_for('hasil') }}" method="POST" id="quizForm">
+
+            <div id="questions"></div>
+
+            <!-- DATA UNTUK MODEL RANDOM FOREST -->
+            <input type="hidden" name="pretest_organ" id="organ">
+            <input type="hidden" name="pretest_urutan" id="urutan">
+            <input type="hidden" name="pretest_mekanisme" id="mekanisme">
+            <input type="hidden" name="pretest_kesehatan" id="kesehatan">
+            <input type="hidden" name="nilai_latihan" id="nilai">
+
+            <!-- DATA UNTUK RIWAYAT JAWABAN -->
+            <input type="hidden" name="riwayat_jawaban" id="riwayatJawaban">
+
+            <div class="submit-area">
+                <button type="submit">Selesai dan Lihat Hasil</button>
+            </div>
+
+        </form>
+
+    </main>
+
+    <footer>
+        EduDigest | Sistem Pembelajaran Adaptif IPA Kelas VIII
+    </footer>
+
+<script>
+    const soal = [
+        {
+            kategori: "organ",
+            tanya: "Organ yang berfungsi mengunyah dan menghaluskan makanan adalah ...",
+            pilihan: ["Lambung", "Mulut", "Usus halus", "Kerongkongan"],
+            benar: 1
+        },
+        {
+            kategori: "organ",
+            tanya: "Organ yang menjadi tempat penyerapan sari-sari makanan adalah ...",
+            pilihan: ["Usus halus", "Kerongkongan", "Mulut", "Lambung"],
+            benar: 0
+        },
+        {
+            kategori: "organ",
+            tanya: "Organ yang berfungsi menyerap air dari sisa makanan adalah ...",
+            pilihan: ["Lambung", "Usus halus", "Usus besar", "Mulut"],
+            benar: 2
+        },
+        {
+            kategori: "urutan",
+            tanya: "Urutan saluran pencernaan manusia yang tepat adalah ...",
+            pilihan: [
+                "Mulut – lambung – kerongkongan – usus",
+                "Mulut – kerongkongan – lambung – usus halus – usus besar",
+                "Lambung – mulut – usus besar – usus halus",
+                "Mulut – usus besar – lambung – kerongkongan"
+            ],
+            benar: 1
+        },
+        {
+            kategori: "urutan",
+            tanya: "Setelah makanan melewati kerongkongan, makanan akan menuju ...",
+            pilihan: ["Usus besar", "Usus halus", "Lambung", "Anus"],
+            benar: 2
+        },
+        {
+            kategori: "mekanisme",
+            tanya: "Proses mengunyah makanan menggunakan gigi termasuk pencernaan ...",
+            pilihan: ["Kimiawi", "Mekanik", "Penyerapan", "Pengeluaran"],
+            benar: 1
+        },
+        {
+            kategori: "mekanisme",
+            tanya: "Pencernaan kimiawi merupakan proses pemecahan makanan dengan bantuan ...",
+            pilihan: ["Enzim pencernaan", "Gigi", "Gerakan lidah", "Otot kaki"],
+            benar: 0
+        },
+        {
+            kategori: "kesehatan",
+            tanya: "Salah satu cara menjaga kesehatan organ pencernaan adalah ...",
+            pilihan: [
+                "Jarang minum air",
+                "Mengonsumsi makanan bergizi dan berserat",
+                "Tidak mencuci tangan",
+                "Sering melewatkan waktu makan"
+            ],
+            benar: 1
+        },
+        {
+            kategori: "kesehatan",
+            tanya: "Kebiasaan yang dapat membantu menjaga kesehatan pencernaan adalah ...",
+            pilihan: [
+                "Mengonsumsi makanan tidak bersih",
+                "Tidak memperhatikan kebersihan makanan",
+                "Mencuci tangan sebelum makan",
+                "Menghindari semua sayuran"
+            ],
+            benar: 2
+        },
+        {
+            kategori: "kesehatan",
+            tanya: "Makanan yang baik untuk membantu menjaga kesehatan pencernaan adalah ...",
+            pilihan: [
+                "Makanan yang mengandung serat",
+                "Makanan yang selalu tinggi lemak",
+                "Makanan yang tidak bersih",
+                "Makanan yang sudah basi"
+            ],
+            benar: 0
+        }
+    ];
+
+    const wadah = document.getElementById("questions");
+
+    // MENAMPILKAN SOAL
+    soal.forEach((s, i) => {
+        let html = `
+            <div class="question">
+                <h3>${i + 1}. ${s.tanya}</h3>
+        `;
+
+        s.pilihan.forEach((p, j) => {
+            html += `
+                <label class="option">
+                    <input type="radio" name="soal${i}" value="${j}" required>
+                    ${String.fromCharCode(65 + j)}. ${p}
+                </label>
+            `;
+        });
+
+        html += `</div>`;
+        wadah.innerHTML += html;
+    });
+
+    // PROGRESS PENGERJAAN
+    function updateProgress() {
+        const terjawab = soal.filter((s, i) =>
+            document.querySelector(`input[name="soal${i}"]:checked`)
+        ).length;
+
+        document.getElementById("progressBar").style.width =
+            (terjawab / soal.length * 100) + "%";
+
+        document.getElementById("progressText").textContent =
+            `${terjawab} dari ${soal.length} soal dijawab`;
+    }
+
+    document.querySelectorAll("input[type=radio]").forEach(input => {
+        input.addEventListener("change", updateProgress);
+    });
+
+    // MENGHITUNG NILAI DAN MENGIRIM DATA KE APP.PY
+    document.getElementById("quizForm").addEventListener("submit", function(e) {
+
+        let skor = {
+            organ: 0,
+            urutan: 0,
+            mekanisme: 0,
+            kesehatan: 0
+        };
+
+        let jumlah = {
+            organ: 0,
+            urutan: 0,
+            mekanisme: 0,
+            kesehatan: 0
+        };
+
+        // MENGHITUNG SKOR SETIAP KATEGORI
+        soal.forEach((s, i) => {
+            jumlah[s.kategori]++;
+
+            const jawaban = document.querySelector(
+                `input[name="soal${i}"]:checked`
+            );
+
+            if (jawaban && Number(jawaban.value) === s.benar) {
+                skor[s.kategori]++;
+            }
+        });
+
+        const nilaiPersen = kategori =>
+            Math.round(skor[kategori] / jumlah[kategori] * 100);
+
+        document.getElementById("organ").value = nilaiPersen("organ");
+        document.getElementById("urutan").value = nilaiPersen("urutan");
+        document.getElementById("mekanisme").value = nilaiPersen("mekanisme");
+        document.getElementById("kesehatan").value = nilaiPersen("kesehatan");
+
+        // MENGHITUNG NILAI KESELURUHAN
+        document.getElementById("nilai").value =
+            Math.round(
+                Object.values(skor).reduce((a, b) => a + b, 0) /
+                soal.length * 100
+            );
+
+        // MENYIMPAN JAWABAN YANG DIPILIH SISWA
+        // Tidak menyertakan kunci jawaban.
+        const riwayat = soal.map((s, i) => {
+            const jawaban = document.querySelector(
+                `input[name="soal${i}"]:checked`
+            );
+
+            const indeks = Number(jawaban.value);
+
+            return {
+                nomor: i + 1,
+                pertanyaan: s.tanya,
+                pilihan: String.fromCharCode(65 + indeks),
+                jawaban: s.pilihan[indeks]
+            };
+        });
+
+        document.getElementById("riwayatJawaban").value =
+            JSON.stringify(riwayat);
+
+    });
+</script>
+
+</body>
+</html>

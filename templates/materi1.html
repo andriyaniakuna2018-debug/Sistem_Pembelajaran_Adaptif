@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 1 - EduDigest</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f3f7fc;
+            color: #26364a;
+        }
+
+        /* HERO */
+        .hero {
+            max-width: 1200px;
+            margin: 35px auto 25px;
+            padding: 35px 40px;
+            background: linear-gradient(120deg, #ffffff, #e5f0ff);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-text {
+            flex: 1;
+            z-index: 1;
+        }
+
+        .label-materi {
+            display: inline-block;
+            background: #3978d4;
+            color: white;
+            padding: 7px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            line-height: 1.25;
+            color: #164d99;
+            margin-bottom: 15px;
+        }
+
+        .hero-text p {
+            font-size: 17px;
+            color: #3978d4;
+            font-style: italic;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            font-size: 130px;
+            position: relative;
+        }
+
+        .hero-image .organ {
+            display: inline-block;
+            background: white;
+            border: 5px solid #b9d7ff;
+            border-radius: 50%;
+            padding: 25px;
+            box-shadow: 0 8px 20px #3978d426;
+        }
+
+        .hero-image .hiasan {
+            position: absolute;
+            color: #3978d4;
+            font-size: 35px;
+        }
+
+        .hiasan.satu {
+            top: 0;
+            left: 15%;
+        }
+
+        .hiasan.dua {
+            bottom: 0;
+            right: 10%;
+        }
+
+        /* KONTEN */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px 40px;
+        }
+
+        .subjudul {
+            color: #2865b5;
+            font-size: 23px;
+            margin: 30px 0 18px;
+        }
+
+        .daftar-materi {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .materi-card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 18px rgba(57,120,212,0.08);
+            transition: 0.25s;
+            border: 1px solid #e6effb;
+        }
+
+        .materi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(57,120,212,0.15);
+        }
+
+        .ikon {
+            min-width: 85px;
+            height: 85px;
+            background: #edf5ff;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 43px;
+        }
+
+        .isi-card {
+            flex: 1;
+        }
+
+        .nomor {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #3978d4;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            margin-right: 7px;
+        }
+
+        .isi-card h3 {
+            display: inline;
+            font-size: 16px;
+            color: #164d99;
+        }
+
+        .isi-card p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #52677f;
+            margin-top: 10px;
+            text-align: justify;
+        }
+
+        /* INFORMASI PENTING */
+        .penting {
+            background: #fff4d9;
+            border: 2px solid #ffe7a1;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .penting-ikon {
+            font-size: 45px;
+        }
+
+        .penting h3 {
+            color: #2865b5;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .penting p {
+            color: #52677f;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* TOMBOL */
+        .navigasi {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .navigasi-materi {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .tombol {
+            display: inline-block;
+            padding: 12px 23px;
+            background: #3978d4;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .tombol:hover {
+            background: #2d62b0;
+            transform: translateY(-2px);
+        }
+
+        .tombol-kembali {
+            background: white;
+            color: #3978d4;
+            border: 2px solid #3978d4;
+        }
+
+        .tombol-kembali:hover {
+            background: #edf5ff;
+        }
+
+        .tombol-hasil {
+            background: #3978d4;
+            color: white;
+            border: 2px solid #3978d4;
+        }
+
+        .tombol-hasil:hover {
+            background: #2d62b0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #718096;
+            background: #e5effd;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 750px) {
+            .hero {
+                margin: 20px 15px;
+                padding: 25px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .hero-image {
+                font-size: 90px;
+            }
+
+            .daftar-materi {
+                grid-template-columns: 1fr;
+            }
+
+            .materi-card {
+                padding: 18px;
+            }
+
+            .ikon {
+                min-width: 65px;
+                height: 65px;
+                font-size: 33px;
+            }
+
+            .navigasi {
+                flex-direction: column;
+            }
+
+            .tombol {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="identitas">
+            <h2>EduDigest</h2>
+            <p>Media Pembelajaran Adaptif Ilmu Pengetahuan Alam (IPA)</p>
+        </div>
+
+        <nav>
+            <a href="/">Beranda</a>
+            <a href="/materi" class="aktif">Materi</a>
+            <a href="/kuis">Kuis</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <span class="label-materi">MATERI 1</span>
+
+            <h1>Pengenalan Sistem Pencernaan</h1>
+
+            <p>Kenali prosesnya, pahami fungsinya!</p>
+        </div>
+
+        <div class="hero-image">
+            <span class="hiasan satu">✦</span>
+            <span class="organ">🧑🏻‍⚕️</span>
+            <span class="hiasan dua">✦</span>
+        </div>
+    </section>
+
+    <!-- ISI MATERI -->
+    <main class="container">
+
+        <h2 class="subjudul">Yuk, Kenali Sistem Pencernaan!</h2>
+
+        <div class="daftar-materi">
+
+            <!-- BAGIAN 1 -->
+            <article class="materi-card">
+                <div class="ikon">📖</div>
+
+                <div class="isi-card">
+                    <span class="nomor">1</span>
+                    <h3>Pengertian Sistem Pencernaan</h3>
+
+                    <p>
+                        Sistem pencernaan manusia merupakan sistem organ
+                        yang berfungsi untuk mengolah makanan menjadi zat
+                        yang lebih sederhana sehingga dapat diserap oleh tubuh.
+                    </p>
+                </div>
+            </article>
+
+            <!-- BAGIAN 2 -->
+            <article class="materi-card">
+                <div class="ikon">🍎</div>
+
+                <div class="isi-card">
+                    <span class="nomor">2</span>
+                    <h3>Mengapa Manusia Membutuhkan Makanan dan Minuman?</h3>
+
+                    <p>
+                        Manusia membutuhkan makanan dan minuman untuk
+                        memenuhi kebutuhan tubuh dalam menjalankan
+                        berbagai aktivitas.
+                    </p>
+                </div>
+            </article>
+
+            <!-- BAGIAN 3 -->
+            <article class="materi-card">
+                <div class="ikon">⚡</div>
+
+                <div class="isi-card">
+                    <span class="nomor">3</span>
+                    <h3>Fungsi Sistem Pencernaan</h3>
+
+                    <p>
+                        Sistem pencernaan berfungsi mengolah makanan
+                        menjadi sumber energi yang dibutuhkan tubuh.
+                        Selain itu, proses pencernaan juga menghasilkan
+                        sisa metabolisme berupa feses.
+                    </p>
+                </div>
+            </article>
+
+            <!-- BAGIAN 4 -->
+            <article class="materi-card">
+                <div class="ikon">🛡️</div>
+
+                <div class="isi-card">
+                    <span class="nomor">4</span>
+                    <h3>Pentingnya Mempelajari Sistem Pencernaan</h3>
+
+                    <p>
+                        Mempelajari sistem pencernaan membantu kita
+                        memahami fungsi organ-organ pencernaan dan
+                        hubungannya dalam mengolah makanan. Pemahaman
+                        tersebut juga penting agar kita dapat mengetahui
+                        cara menjaga kesehatan sistem pencernaan.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- HAL PENTING -->
+        <section class="penting">
+            <div class="penting-ikon">💡</div>
+
+            <div>
+                <h3>Hal Penting yang Perlu Diingat!</h3>
+
+                <p>
+                    Sistem pencernaan memiliki peran penting dalam
+                    mengolah makanan menjadi sumber energi dan
+                    menghasilkan sisa metabolisme berupa feses.
+                </p>
+            </div>
+        </section>
+
+        <!-- NAVIGASI -->
+        
+        <div class="navigasi-materi">
+
+            {% if request.args.get('dari') == 'hasil' and request.args.get('jalur') == 'pendamping' %}
+
+                <a href="/hasil" class="tombol tombol-hasil">
+                    Kembali ke Hasil Pembelajaran
+                </a>
+
+                <a href="/materi/2?dari=hasil&jalur=pendamping" class="tombol tombol-hasil">
+                    Materi Selanjutnya
+                </a>
+
+            {% elif request.args.get('dari') == 'hasil' %}
+
+                <a href="/hasil" class="tombol tombol-hasil">
+                    Kembali ke Hasil Pembelajaran
+                </a>
+
+            {% else %}
+
+                <a href="/materi" class="tombol">
+                    Kembali ke Daftar Materi
+                </a>
+
+                <a href="/materi/2" class="tombol">
+                    Materi Selanjutnya
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+    <footer>
+        EduDigest | Ruang Belajar Adaptif Kelas VIII
+    </footer>
+
+</body>
+</html>

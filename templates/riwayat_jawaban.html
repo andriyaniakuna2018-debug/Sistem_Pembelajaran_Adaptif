@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Jawaban Kuis | EduDigest</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f3f7fc;
+            color: #263445;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .judul-halaman {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .judul-halaman h1 {
+            color: #3978d4;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .judul-halaman p {
+            color: #68778a;
+            font-size: 14px;
+        }
+
+        .informasi {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 18px 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .informasi p {
+            margin: 0;
+            font-size: 14px;
+            color: #536477;
+        }
+
+        .question-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #3978d4;
+        }
+
+        .question-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.7;
+            margin: 0 0 16px;
+        }
+
+        .label-jawaban {
+            font-size: 13px;
+            color: #68778a;
+            margin-bottom: 8px;
+        }
+
+        .jawaban {
+            background: #edf4ff;
+            color: #285fae;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .catatan {
+            background: #fff;
+            border-radius: 10px;
+            padding: 17px 20px;
+            margin-top: 25px;
+            color: #68778a;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .aksi {
+            display: flex;
+            justify-content: center;
+            margin-top: 28px;
+        }
+
+        .tombol {
+            display: inline-block;
+            background: #3978d4;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .tombol:hover {
+            background: #2864b8;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin-top: 25px;
+            }
+
+            .judul-halaman h1 {
+                font-size: 22px;
+            }
+
+            .question-card {
+                padding: 17px;
+            }
+
+            .informasi {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">EduDigest</div>
+            <div class="nav-links">
+                <a href="/">Beranda</a>
+                <a href="/materi">Materi</a>
+                <a href="/kuis">Kuis</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <div class="judul-halaman">
+            <h1>Riwayat Jawaban Kuis</h1>
+            <p>Berikut adalah jawaban yang telah kamu pilih saat mengerjakan kuis.</p>
+        </div>
+
+        <div class="informasi">
+            <p><strong>Materi:</strong> Sistem Pencernaan Manusia</p>
+            <p><strong>Jumlah Soal:</strong> {{ riwayat|length }} soal</p>
+        </div>
+
+        {% for item in riwayat %}
+        <div class="question-card">
+            <h3>{{ item.nomor }}. {{ item.pertanyaan }}</h3>
+
+            <p class="label-jawaban">Jawaban yang kamu pilih:</p>
+
+            <div class="jawaban">
+                <strong>{{ item.pilihan }}.</strong> {{ item.jawaban }}
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="catatan">
+            <strong>Catatan:</strong>
+            Halaman ini menampilkan jawaban yang telah kamu pilih saat mengerjakan kuis.
+            Gunakan riwayat ini untuk mengingat kembali proses pengerjaan dan mengevaluasi
+            pemahamanmu terhadap materi sistem pencernaan manusia.
+        </div>
+
+        <div class="aksi">
+            <a href="/hasil" class="tombol">Kembali ke Hasil Pembelajaran</a>
+        </div>
+
+    </main>
+
+</body>
+</html>

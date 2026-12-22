@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 3 - Pencernaan Mekanik dan Kimiawi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f3f7fc;
+            color: #26364a;
+            font-size: 15px;
+        }
+
+        /* KONTEN UTAMA */
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .materi-box {
+            background: white;
+            padding: 35px 40px;
+            border-radius: 16px;
+            box-shadow: 0 3px 12px #0000000c;
+        }
+
+        .label-materi {
+            display: inline-block;
+            background: #eaf2ff;
+            color: #3978d4;
+            padding: 7px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* STYLE KHUSUS KONTEN MATERI */
+        .materi-box h1 {
+            color: #2865b8;
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        .materi-box h2 {
+            color: #2865b8;
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 13px;
+        }
+
+        .materi-box h3 {
+            color: #2865b8;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .materi-box p {
+            line-height: 1.9;
+            margin-bottom: 14px;
+            text-align: justify;
+        }
+
+        .pengantar {
+            background: #f5f8fd;
+            padding: 20px 23px;
+            border-radius: 12px;
+            border-left: 4px solid #3978d4;
+        }
+
+        /* PENCERNAAN MEKANIK DAN KIMIAWI */
+        .proses-layout {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            margin: 20px 0 25px;
+        }
+
+        .proses-teks {
+            flex: 1 1 60%;
+            min-width: 0;
+        }
+
+        .proses-teks h2 {
+            margin: 0 0 5px;
+            text-align: left;
+        }
+
+        .proses-teks p {
+            font-size: 15px;
+            line-height: 1.8;
+            text-align: left;
+            margin: 0;
+        }
+
+        .proses-gambar {
+            flex: 0 0 35%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .proses-gambar img {
+            display: block;
+            width: 100%;
+            max-width: 320px;
+            height: 250px;
+            object-fit: contain;
+        }
+
+        /* KARTU PENJELASAN */
+        .jenis-pencernaan {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 18px;
+        }
+
+        .jenis-card {
+            background: #f5f8fd;
+            padding: 23px;
+            border-radius: 12px;
+            border-top: 4px solid #3978d4;
+        }
+
+        .jenis-card p {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .contoh-organ {
+            background: #eaf2ff;
+            padding: 14px 16px;
+            border-radius: 9px;
+            margin-top: 12px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .contoh-organ strong {
+            color: #2865b8;
+        }
+
+        /* TABEL PERBEDAAN */
+        .tabel-wrapper {
+            overflow-x: auto;
+            margin-top: 17px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+            font-size: 14px;
+        }
+
+        th {
+            background: #3978d4;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border: 1px solid #e1e8f1;
+            line-height: 1.8;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background: #f5f8fd;
+        }
+
+        /* ALUR KERJA SAMA */
+        .alur {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .alur-card {
+            background: #f5f8fd;
+            padding: 18px;
+            border-radius: 12px;
+            border-bottom: 3px solid #3978d4;
+        }
+
+        .nomor {
+            width: 32px;
+            height: 32px;
+            background: #3978d4;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .alur-card h3 {
+            font-size: 15px;
+        }
+
+        .alur-card p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* KESEHATAN PENCERNAAN */
+        .tips-kesehatan {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .tips-card {
+            background: #f5f8fd;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #dce8f8;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-height: 150px;
+        }
+
+        .tips-card img {
+            width: 112px;
+            height: 112px;
+            flex: 0 0 112px;
+            object-fit: contain;
+        }
+
+        .tips-card h3 {
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 7px;
+        }
+
+        .tips-card p {
+            font-size: 12px;
+            line-height: 1.65;
+            margin: 0;
+            text-align: left;
+        }
+
+        /* KESIMPULAN */
+        .kesimpulan {
+            background: #f0f6ff;
+            border-left: 4px solid #3978d4;
+            padding: 20px;
+            border-radius: 9px;
+            margin-top: 28px;
+        }
+
+        .kesimpulan h3 {
+            margin-bottom: 8px;
+        }
+
+        .kesimpulan p {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* TOMBOL NAVIGASI */
+        .navigasi-materi {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .tombol {
+            display: inline-block;
+            background: #3978d4;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .tombol:hover {
+            background: #2d62b0;
+            transform: translateY(-2px);
+        }
+
+        .tombol-hasil {
+            background: #3978d4;
+            border: 2px solid #3978d4;
+        }
+
+        .tombol-hasil:hover {
+            background: #2d62b0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            .container {
+                margin: 20px auto;
+                padding: 0 15px;
+            }
+
+            .materi-box {
+                padding: 25px 20px;
+            }
+
+            .proses-layout {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .proses-teks,
+            .proses-gambar {
+                width: 100%;
+                flex: none;
+            }
+
+            .proses-gambar img {
+                height: 220px;
+                max-width: 280px;
+            }
+
+            .proses-kimiawi {
+                flex-direction: column-reverse;
+            }
+
+            .jenis-pencernaan,
+            .alur,
+            .tips-kesehatan {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-card img {
+                width: 95px;
+                height: 95px;
+                flex-basis: 95px;
+            }
+
+            .materi-box h1 {
+                font-size: 23px;
+            }
+
+            .navigasi-materi {
+                flex-direction: column;
+            }
+
+            .navigasi-materi .tombol {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="identitas">
+            <h2>EduDigest</h2>
+            <p>Media Pembelajaran Adaptif IPA Kelas VIII</p>
+        </div>
+
+        <nav>
+            <a href="/">Beranda</a>
+            <a href="/materi" class="aktif">Materi</a>
+            <a href="/kuis">Kuis</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="materi-box">
+
+            <span class="label-materi">MATERI 3</span>
+
+            <h1>Proses Pencernaan dan Cara Menjaga Kesehatan Sistem Pencernaan</h1>
+
+            <!-- PENGANTAR -->
+            <div class="pengantar">
+                <p>
+                    Pernahkah kamu memperhatikan apa yang terjadi ketika 
+                    makanan dikunyah? Makanan yang awalnya berukuran besar 
+                    akan menjadi lebih kecil dan bercampur dengan air liur. 
+                    Proses tersebut merupakan bagian dari pencernaan makanan.
+                </p>
+
+                <p style="margin-bottom: 0;">
+                    Di dalam tubuh, makanan mengalami dua jenis proses 
+                    pencernaan, yaitu pencernaan mekanik dan kimiawi. 
+                    Keduanya bekerja sama untuk mengolah makanan agar dapat 
+                    dimanfaatkan oleh tubuh. Selain memahami proses tersebut,
+                    kita juga perlu mengetahui cara menjaga kesehatan sistem 
+                    pencernaan agar organ-organ pencernaan dapat berfungsi dengan baik.
+                </p>
+            </div>
+
+            <!-- A. PENCERNAAN MEKANIK -->
+            <div class="proses-layout">
+                <div class="proses-teks">
+                    <h2>A. Pencernaan Mekanik</h2>
+                    <p>
+                        Pencernaan mekanik merupakan proses penghancuran
+                        makanan secara fisik menjadi bagian-bagian yang
+                        lebih kecil. Proses ini tidak mengubah susunan
+                        kimia zat makanan, tetapi membantu memperkecil
+                        ukuran makanan agar lebih mudah diproses pada
+                        tahap berikutnya.
+                    </p>
+                </div>
+
+                <div class="proses-gambar">
+                    <img
+                        src="{{ url_for('static', filename='images/pencernaan mekanik.png') }}"
+                        alt="Ilustrasi proses pencernaan mekanik saat makanan dikunyah">
+                </div>
+            </div>
+
+            <div class="jenis-pencernaan">
+                <div class="jenis-card">
+                    <h3>Bagaimana Prosesnya?</h3>
+                    <p>
+                        Pencernaan mekanik terjadi melalui gerakan fisik
+                        organ pencernaan. Makanan dihancurkan, diremas,
+                        dan dicampur sehingga ukurannya menjadi lebih kecil.
+                    </p>
+                </div>
+
+                <div class="jenis-card">
+                    <h3>Contoh dalam Tubuh</h3>
+                    <p>
+                        Gigi mengunyah makanan di dalam mulut. Selain itu,
+                        otot lambung melakukan gerakan mengaduk dan meremas
+                        makanan.
+                    </p>
+                </div>
+            </div>
+
+            <div class="contoh-organ">
+                <strong>Ingat!</strong>
+                Pencernaan mekanik membantu memperkecil ukuran makanan
+                sehingga proses pencernaan selanjutnya dapat berlangsung
+                lebih mudah.
+            </div>
+
+            <!-- B. PENCERNAAN KIMIAWI -->
+            <div class="proses-layout proses-kimiawi">
+                <div class="proses-gambar">
+                    <img
+                        src="{{ url_for('static', filename='images/pencernaan kimiawi.png') }}"
+                        alt="Ilustrasi proses pencernaan kimiawi">
+                </div>
+
+                <div class="proses-teks">
+                    <h2>B. Pencernaan Kimiawi</h2>
+                    <p>
+                        Pencernaan kimiawi merupakan proses penguraian makanan
+                        melalui bantuan zat-zat pencernaan, seperti enzim.
+                        Dalam proses ini, zat makanan diuraikan menjadi bentuk
+                        yang lebih sederhana sehingga dapat diserap dan
+                        dimanfaatkan oleh tubuh.
+                    </p>
+                </div>
+            </div>
+
+            <div class="jenis-pencernaan">
+                <div class="jenis-card">
+                    <h3>Bagaimana Prosesnya?</h3>
+                    <p>
+                        Zat pencernaan bekerja menguraikan kandungan
+                        makanan melalui reaksi kimia. Proses ini membantu
+                        mengubah zat makanan menjadi bentuk yang lebih
+                        sederhana.
+                    </p>
+                </div>
+
+                <div class="jenis-card">
+                    <h3>Contoh dalam Tubuh</h3>
+                    <p>
+                        Air liur mengandung enzim amilase yang membantu
+                        menguraikan amilum. Di lambung dan usus halus,
+                        proses penguraian makanan berlanjut dengan bantuan
+                        zat pencernaan lainnya.
+                    </p>
+                </div>
+            </div>
+
+            <div class="contoh-organ">
+                <strong>Ingat!</strong>
+                Pencernaan kimiawi tidak hanya mengubah ukuran makanan,
+                tetapi juga menguraikan zat makanan menjadi bentuk
+                yang lebih sederhana.
+            </div>
+
+            <!-- C. PERBEDAAN -->
+            <h2>C. Perbedaan Pencernaan Mekanik dan Kimiawi</h2>
+
+            <p>
+                Kedua proses pencernaan tersebut memiliki perbedaan
+                dalam cara mengolah makanan. Perhatikan tabel berikut
+                untuk memahami perbedaannya.
+            </p>
+
+            <div class="tabel-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspek</th>
+                            <th>Pencernaan Mekanik</th>
+                            <th>Pencernaan Kimiawi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Proses</td>
+                            <td>Penghancuran makanan secara fisik.</td>
+                            <td>Penguraian makanan melalui reaksi kimia.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Perubahan</td>
+                            <td>Mengubah ukuran dan bentuk makanan.</td>
+                            <td>Mengubah zat makanan menjadi lebih sederhana.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Contoh</td>
+                            <td>Mengunyah makanan dengan gigi.</td>
+                            <td>Penguraian amilum oleh enzim amilase.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Tujuan</td>
+                            <td>Memperkecil ukuran makanan.</td>
+                            <td>Membantu menghasilkan zat yang dapat diserap tubuh.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- D. KEDUA PROSES BEKERJA SAMA -->
+            <h2>D. Kedua Proses Bekerja Sama</h2>
+
+            <p>
+                Pencernaan mekanik dan kimiawi bukanlah dua proses
+                yang berdiri sendiri. Keduanya saling melengkapi dalam
+                mengolah makanan di dalam tubuh manusia.
+            </p>
+
+            <div class="alur">
+                <div class="alur-card">
+                    <div class="nomor">1</div>
+                    <h3>Makanan Dikunyah</h3>
+                    <p>
+                        Gigi menghancurkan makanan menjadi bagian yang
+                        lebih kecil. Proses ini termasuk pencernaan mekanik.
+                    </p>
+                </div>
+
+                <div class="alur-card">
+                    <div class="nomor">2</div>
+                    <h3>Makanan Bercampur Air Liur</h3>
+                    <p>
+                        Air liur membantu membasahi makanan dan enzim
+                        amilase mulai menguraikan amilum. Ini merupakan
+                        pencernaan kimiawi.
+                    </p>
+                </div>
+
+                <div class="alur-card">
+                    <div class="nomor">3</div>
+                    <h3>Pencernaan Berlanjut</h3>
+                    <p>
+                        Makanan diteruskan ke organ pencernaan berikutnya
+                        untuk mengalami proses pengolahan lebih lanjut.
+                    </p>
+                </div>
+            </div>
+
+            <!-- F. MENJAGA KESEHATAN -->
+            <h2>E. Cara Menjaga Kesehatan Sistem Pencernaan</h2>
+
+            <p>
+                Sistem pencernaan perlu dijaga agar dapat bekerja dengan
+                baik dalam mengolah makanan dan menyerap zat gizi yang
+                dibutuhkan tubuh. Kebiasaan sehari-hari, seperti memilih
+                makanan dan menjaga kebersihan, dapat memengaruhi kesehatan
+                organ pencernaan.
+            </p>
+
+            <div class="tips-kesehatan">
+                <div class="tips-card">
+                    <img
+                        src="{{ url_for('static', filename='images/Mengonsumsi Makanan Bergizi.png') }}"
+                        alt="Ilustrasi mengonsumsi makanan bergizi">
+
+                    <div class="tips-card-text">
+                        <h3>1. Mengonsumsi Makanan Bergizi</h3>
+                        <p>
+                            Mengonsumsi makanan bergizi seimbang, seperti
+                            sayuran, buah-buahan, dan makanan yang mengandung
+                            serat, dapat membantu menjaga kesehatan pencernaan.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tips-card">
+                    <img
+                        src="{{ url_for('static', filename='images/Minum Air Putih yang Cukup.png') }}"
+                        alt="Ilustrasi minum air putih yang cukup">
+
+                    <div class="tips-card-text">
+                        <h3>2. Minum Air Putih yang Cukup</h3>
+                        <p>
+                            Air membantu proses pencernaan dan menjaga agar
+                            feses tetap lunak sehingga lebih mudah dikeluarkan.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tips-card">
+                    <img
+                        src="{{ url_for('static', filename='images/Menjaga Kebersihan Makanan.png') }}"
+                        alt="Ilustrasi menjaga kebersihan makanan">
+
+                    <div class="tips-card-text">
+                        <h3>3. Menjaga Kebersihan Makanan</h3>
+                        <p>
+                            Mencuci tangan sebelum makan serta membersihkan
+                            bahan makanan dapat membantu mencegah masuknya
+                            kuman ke dalam saluran pencernaan.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tips-card">
+                    <img
+                        src="{{ url_for('static', filename='images/Makan Secara Teratur.png') }}"
+                        alt="Ilustrasi makan secara teratur">
+
+                    <div class="tips-card-text">
+                        <h3>4. Makan Secara Teratur</h3>
+                        <p>
+                            Membiasakan diri makan secara teratur membantu
+                            memenuhi kebutuhan energi dan zat gizi tubuh.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tips-card">
+                    <img
+                        src="{{ url_for('static', filename='images/Mengunyah Makanan dengan Baik.png') }}"
+                        alt="Ilustrasi mengunyah makanan dengan baik">
+
+                    <div class="tips-card-text">
+                        <h3>5. Mengunyah Makanan dengan Baik</h3>
+                        <p>
+                            Mengunyah makanan hingga lebih halus membantu
+                            proses pencernaan mekanik dan memudahkan makanan
+                            untuk ditelan.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tips-card">
+                    <img
+                        src="{{ url_for('static', filename='images/Melakukan Aktivitas Fisik.png') }}"
+                        alt="Ilustrasi melakukan aktivitas fisik">
+
+                    <div class="tips-card-text">
+                        <h3>6. Melakukan Aktivitas Fisik</h3>
+                        <p>
+                            Aktivitas fisik secara rutin, seperti berjalan
+                            kaki dan berolahraga, membantu menjaga fungsi
+                            pencernaan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contoh-organ">
+                <strong>Ayo Analisis!</strong>
+                Bayangkan seorang siswa sering mengonsumsi makanan rendah
+                serat, jarang minum air putih, dan kurang bergerak.
+                Menurutmu, bagaimana kebiasaan tersebut dapat memengaruhi
+                kesehatan sistem pencernaannya? Jelaskan alasanmu.
+            </div>
+
+            <!-- KESIMPULAN -->
+            <div class="kesimpulan">
+                <h3>Kesimpulan</h3>
+                <p>
+                    Pencernaan mekanik merupakan proses penghancuran
+                    makanan secara fisik, sedangkan pencernaan kimiawi
+                    merupakan proses penguraian makanan dengan bantuan
+                    zat pencernaan. Kedua proses tersebut saling
+                    melengkapi agar makanan dapat diolah menjadi
+                    zat yang lebih sederhana dan dimanfaatkan oleh tubuh.
+                    Selain itu, kesehatan sistem pencernaan perlu dijaga
+                    melalui pola makan bergizi, kebersihan, konsumsi air
+                    yang cukup, dan aktivitas fisik secara rutin.
+                </p>
+            </div>
+
+            <!-- NAVIGASI -->
+        <div class="navigasi-materi">
+
+            {% if request.args.get('dari') == 'hasil' and request.args.get('jalur') == 'pendamping' %}
+
+                <a href="/materi/2?dari=hasil&jalur=pendamping" class="tombol tombol-hasil">
+                    Materi Sebelumnya
+                </a>
+
+                <a href="/hasil" class="tombol tombol-hasil">
+                    Kembali ke Hasil Pembelajaran
+                </a>
+
+            {% elif request.args.get('dari') == 'hasil' %}
+
+                <a href="/hasil" class="tombol tombol-hasil">
+                    Kembali ke Hasil Pembelajaran
+                </a>
+
+            {% else %}
+
+                <a href="/materi/2" class="tombol">
+                    Materi Sebelumnya
+                </a>
+
+                <a href="/materi" class="tombol">
+                    Kembali ke Daftar Materi
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        </section>
+    </main>
+
+    <footer>
+        EduDigest | Ruang Belajar Adaptif Kelas VIII
+    </footer>
+
+</body>
+</html>

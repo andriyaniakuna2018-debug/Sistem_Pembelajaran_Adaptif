@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - EduDigest</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS Header Bersama -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f3f7fc;
+            color: #26364a;
+            font-size: 15px;
+        }
+
+        /* KONTEN BERANDA */
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .hero {
+            background: #ffffff;
+            margin: 30px 0;
+            width: 100%;
+            padding: 35px 45px;
+            border-radius: 18px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 45px;
+            box-sizing: border-box;
+        }
+
+        /* TULISAN DI KIRI */
+        .hero-text {
+            order: 1;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hero-label {
+            display: inline-block;
+            color: #3978d4;
+            background: #eaf2ff;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .hero-text h1 {
+            color: #306bb5;
+            font-size: 29px;
+            line-height: 1.4;
+            margin: 0 0 18px;
+        }
+
+        .hero-text p {
+            color: #30445b;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .hero-note {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 22px;
+            color: #3978d4;
+            font-size: 14px;
+        }
+
+        /* GAMBAR DI KANAN */
+        .hero-image {
+            order: 2;
+            flex: 0 0 38%;
+            height: 290px;
+            background: #eaf2ff;
+            border-radius: 18px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        /* TAMPILAN HP */
+        @media (max-width: 750px) {
+            .hero {
+                flex-direction: column;
+                gap: 25px;
+                padding: 25px;
+            }
+
+            .hero-text,
+            .hero-image {
+                order: unset;
+                width: 100%;
+                flex: auto;
+            }
+
+            .hero-image {
+                height: 250px;
+            }
+
+            .hero-text h1 {
+                font-size: 23px;
+            }
+        }
+
+        .button {
+            display: inline-block;
+            background: #3978d4;
+            color: white;
+            padding: 11px 21px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .button:hover {
+            background: #2d62b0;
+        }
+
+        /* KARTU INFORMASI */
+        .info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000c;
+        }
+
+        .info-card h3 {
+            color: #3978d4;
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #617086;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 750px) {
+            .info {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 28px 23px;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .container {
+                margin: 25px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER DAN NAVIGASI DARI header.css -->
+    <header>
+        <div class="identitas">
+            <h2>EduDigest</h2>
+            <p>Media Pembelajaran Adaptif Ilmu Pengetahuan Alam (IPA)</p>
+        </div>
+
+        <nav>
+            <a href="/" class="aktif">Beranda</a>
+            <a href="/materi">Materi</a>
+            <a href="/kuis">Kuis</a>
+        </nav>
+    </header>
+
+    <main class="container">
+       
+        <section class="hero">
+            <div class="hero-image">
+                <img src="{{ url_for('static', filename='images/sistem-pencernaan.webp.png') }}"
+                    alt="Ilustrasi organ sistem pencernaan manusia">
+            </div>
+
+            <div class="hero-text">
+                <span class="hero-label">“YUK, KENALI TUBUH KITA!”</span>
+
+                <h1>
+                    Selamat Datang di Pembelajaran
+                    Sistem Pencernaan Manusia!
+                </h1>
+
+                <p>
+                    Mari pelajari sistem pencernaan manusia melalui materi
+                    dan latihan soal. Sistem pembelajaran ini akan menyesuaikan
+                    rekomendasi pembelajaran berdasarkan hasil belajar siswa.
+                </p>
+
+                <div class="hero-note">
+                    <span>📚</span>
+                    <span>Belajar, pahami, dan kenali sistem pencernaan manusia.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="info">
+
+            <div class="info-card">
+                <h3>📖 Materi Pembelajaran</h3>
+                <p>
+                   Pelajari pengenalan sistem pencernaan, organ dan fungsinya, 
+                   proses pencernaan mekanik dan kimiawi, serta cara menjaga 
+                   kesehatan sistem pencernaan.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>✏️ Latihan Soal</h3>
+                <p>
+                    Kerjakan soal untuk mengetahui pemahamanmu
+                    terhadap materi.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>🎯 Rekomendasi Belajar</h3>
+                <p>
+                    Dapatkan rekomendasi pembelajaran sesuai
+                    kategori penguasaan materi.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        EduDigest | Ruang Belajar Adaptif Kelas VIII
+    </footer>
+
+</body>
+</html>

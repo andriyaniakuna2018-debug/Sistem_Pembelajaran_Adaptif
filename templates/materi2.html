@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 2 - EduDigest</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f3f7fc;
+            color: #26364a;
+        }
+
+        /* HERO */
+        .hero {
+            max-width: 1200px;
+            margin: 35px auto 30px;
+            padding: 35px 40px;
+            background: linear-gradient(120deg, #ffffff, #e5f0ff);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-text {
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .label-materi {
+            display: inline-block;
+            background: #3978d4;
+            color: white;
+            padding: 7px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            line-height: 1.3;
+            color: #164d99;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #3978d4;
+            font-size: 16px;
+            font-style: italic;
+        }
+
+        .hero-illustration {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 260px;
+        }
+
+        .hero-illustration img {
+            width: 100%;
+            max-width: 300px;
+            height: 260px;
+            object-fit: contain;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ORNAMEN BINTANG */
+        .hiasan {
+            position: absolute;
+            color: #3978d4;
+            font-size: 38px;
+            font-weight: 700;
+            line-height: 1;
+            z-index: 2;
+            animation: berkedip 2.5s ease-in-out infinite;
+        }
+
+        .hiasan.satu {
+            top: 8px;
+            left: 8%;
+        }
+
+        .hiasan.dua {
+            bottom: 12px;
+            right: 8%;
+            animation-delay: 1s;
+        }
+
+        @keyframes berkedip {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.65;
+                transform: scale(0.85);
+            }
+        }
+
+        /* KONTEN */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px 40px;
+        }
+
+        .section-title {
+            color: #2865b5;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .section-desc {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        /* ALUR PENCERNAAN */
+        .alur-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 18px rgba(57,120,212,0.08);
+            margin-bottom: 30px;
+        }
+
+        .alur {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .alur-item {
+            width: 145px;
+            height: 165px;
+            flex: 0 0 145px;
+            background: #edf5ff;
+            border: 1px solid #dceaff;
+            border-radius: 15px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .alur-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 15px #3978d426;
+        }
+
+        .alur-item .ikon {
+            width: 100%;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .alur-item .ikon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .alur-item h3 {
+            font-size: 13px;
+            color: #164d99;
+            line-height: 1.4;
+        }
+
+        .panah {
+            color: #3978d4;
+            font-size: 21px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .catatan-alur {
+            text-align: center;
+            margin-top: 22px;
+            padding: 13px;
+            background: #f3f7fc;
+            border-radius: 10px;
+            color: #52677f;
+            font-size: 13px;
+        }
+
+        /* KARTU ORGAN */
+        .organ-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .organ-card {
+            background: white;
+            border-radius: 17px;
+            padding: 22px;
+            border: 1px solid #e6effb;
+            box-shadow: 0 4px 15px rgba(57,120,212,0.06);
+            transition: 0.2s;
+        }
+
+        .organ-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(57,120,212,0.12);
+        }
+
+        .organ-card .ikon-organ {
+            width: 100%;
+            height: 155px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #edf5ff;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            padding: 10px;
+        }
+
+        .organ-card .ikon-organ img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .organ-card h3 {
+            color: #2865b5;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .organ-card p {
+            font-size: 13px;
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        /* ORGAN TAMBAHAN */
+        .organ-tambahan {
+            background: #eaf3ff;
+            border-radius: 17px;
+            padding: 23px;
+            margin-top: 25px;
+        }
+
+        .organ-tambahan h3 {
+            color: #2865b5;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .organ-tambahan p {
+            color: #52677f;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .daftar-organ {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .daftar-organ span {
+            background: white;
+            color: #2865b5;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* INFORMASI PENTING */
+        .penting {
+            background: #fff4d9;
+            border: 2px solid #ffe7a1;
+            border-radius: 18px;
+            padding: 23px;
+            margin-top: 30px;
+        }
+
+        .penting h3 {
+            color: #2865b5;
+            font-size: 17px;
+            margin-bottom: 7px;
+        }
+
+        .penting p {
+            color: #52677f;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* NAVIGASI */
+        .navigasi {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .navigasi-materi {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .tombol {
+            display: inline-block;
+            padding: 12px 23px;
+            background: #3978d4;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .tombol:hover {
+            background: #2d62b0;
+            transform: translateY(-2px);
+        }
+
+        .tombol-hasil {
+            background: #3978d4;
+            color: white;
+            border: 2px solid #3978d4;
+        }
+
+        .tombol-hasil:hover {
+            background: #2d62b0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #718096;
+            background: #e5effd;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            .organ-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                margin: 20px 15px;
+            }
+
+            .alur {
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 25px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero-illustration img {
+                height: 200px;
+            }
+
+            .hero-illustration {
+                min-height: 210px;
+                width: 100%;
+            }
+
+            .hiasan {
+                font-size: 30px;
+            }
+
+            .container {
+                padding: 0 15px 30px;
+            }
+
+            .organ-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .alur {
+                flex-direction: column;
+            }
+
+            .alur-item {
+                width: 145px;
+                height: 165px;
+                flex: 0 0 165px;
+            }
+
+            .panah {
+                transform: rotate(90deg);
+            }
+
+            .alur-card {
+                padding: 20px;
+            }
+
+            .navigasi {
+                flex-direction: column;
+            }
+
+            .navigasi .tombol {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="identitas">
+            <h2>EduDigest</h2>
+            <p>Media Pembelajaran Adaptif Ilmu Pengetahuan Alam (IPA)</p>
+        </div>
+
+        <nav>
+            <a href="/">Beranda</a>
+            <a href="/materi" class="aktif">Materi</a>
+            <a href="/kuis">Kuis</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <span class="label-materi">MATERI 2</span>
+            <h1>Organ dan Urutan Proses Pencernaan</h1>
+            <p>Kenali organ-organ yang bekerja dalam tubuh kita!</p>
+        </div>
+
+        <div class="hero-illustration">
+            <span class="hiasan satu">✦</span>
+
+            <img
+                src="{{ url_for('static', filename='images/Anatomi Sistem Pencernaan.png') }}"
+                alt="Ilustrasi sistem pencernaan manusia">
+
+            <span class="hiasan dua">✦</span>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <!-- URUTAN PROSES PENCERNAAN -->
+        <section>
+            <h2 class="section-title">
+                Bagaimana Urutan Proses Pencernaan?
+            </h2>
+
+            <p class="section-desc">
+                Makanan melewati beberapa organ pencernaan secara berurutan.
+                Perhatikan alur berikut untuk mengenali perjalanan makanan
+                di dalam tubuh manusia.
+            </p>
+
+            <div class="alur-card">
+
+                <div class="alur">
+
+                    <div class="alur-item">
+                        <div class="ikon">
+                            <img src="{{ url_for('static', filename='images/mulut.png') }}" alt="Mulut">
+                        </div>
+                        <h3>1. Mulut</h3>
+                    </div>
+
+                    <div class="panah">→</div>
+
+                    <div class="alur-item">
+                        <div class="ikon">
+                            <img src="{{ url_for('static', filename='images/kerongkongan.png') }}" alt="Kerongkongan">
+                        </div>
+                        <h3>2. Kerongkongan</h3>
+                    </div>
+
+                    <div class="panah">→</div>
+
+                    <div class="alur-item">
+                        <div class="ikon">
+                            <img src="{{ url_for('static', filename='images/lambung.png') }}" alt="Lambung">
+                        </div>
+                        <h3>3. Lambung</h3>
+                    </div>
+
+                    <div class="panah">→</div>
+
+                    <div class="alur-item">
+                        <div class="ikon">
+                            <img src="{{ url_for('static', filename='images/USUS HALUS.png') }}" alt="Usus Halus">
+                        </div>
+                        <h3>4. Usus Halus</h3>
+                    </div>
+
+                    <div class="panah">→</div>
+
+                    <div class="alur-item">
+                        <div class="ikon">
+                            <img src="{{ url_for('static', filename='images/USUS BESAR.png') }}" alt="Usus Besar">
+                        </div>
+                        <h3>5. Usus Besar</h3>
+                    </div>
+
+                    <div class="panah">→</div>
+
+                    <div class="alur-item">
+                        <div class="ikon">
+                            <img src="{{ url_for('static', filename='images/rektum.png') }}" alt="Rektum">
+                        </div>
+                        <h3>6. Rektum</h3>
+                    </div>
+
+                </div>
+
+                <div class="catatan-alur">
+                    <strong>Ingat!</strong>
+                    Urutan tersebut menunjukkan jalur makanan dalam
+                    sistem pencernaan manusia.
+                </div>
+
+            </div>
+        </section>
+
+        <!-- KENALI ORGAN -->
+        <section>
+            <h2 class="section-title">
+                Mengenal Bagian dan Fungsi Organ Pencernaan
+            </h2>
+
+            <p class="section-desc">
+                Perhatikan bentuk dan nama organ yang berperan dalam
+                sistem pencernaan manusia berikut.
+            </p>
+
+            <div class="organ-grid">
+
+                <article class="organ-card">
+                    <div class="ikon-organ">
+                        <img src="{{ url_for('static', filename='images/mulut.png') }}" alt="Organ mulut">
+                    </div>
+                    <h3>Mulut</h3>
+                    <p>
+                        Bagian awal saluran pencernaan tempat makanan
+                        masuk ke dalam tubuh.
+                    </p>
+                </article>
+
+                <article class="organ-card">
+                    <div class="ikon-organ">
+                        <img src="{{ url_for('static', filename='images/kerongkongan.png') }}" alt="Organ kerongkongan">
+                    </div>
+                    <h3>Kerongkongan</h3>
+                    <p>
+                        Saluran yang menghubungkan mulut dengan lambung.
+                    </p>
+                </article>
+
+                <article class="organ-card">
+                    <div class="ikon-organ">
+                        <img src="{{ url_for('static', filename='images/lambung.png') }}" alt="Organ lambung">
+                    </div>
+                    <h3>Lambung</h3>
+                    <p>
+                        Salah satu organ utama yang dilalui makanan
+                        dalam proses pencernaan.
+                    </p>
+                </article>
+
+                <article class="organ-card">
+                    <div class="ikon-organ">
+                        <img src="{{ url_for('static', filename='images/USUS HALUS.png') }}" alt="Organ usus halus">
+                    </div>
+                    <h3>Usus Halus</h3>
+                    <p>
+                        Bagian saluran pencernaan yang berperan dalam
+                        penyerapan sari-sari makanan.
+                    </p>
+                </article>
+
+                <article class="organ-card">
+                    <div class="ikon-organ">
+                        <img src="{{ url_for('static', filename='images/USUS BESAR.png') }}" alt="Organ usus besar">
+                    </div>
+                    <h3>Usus Besar</h3>
+                    <p>
+                        Bagian saluran pencernaan yang berperan dalam
+                        penyerapan air dari sisa makanan.
+                    </p>
+                </article>
+
+                <article class="organ-card">
+                    <div class="ikon-organ">
+                        <img src="{{ url_for('static', filename='images/rektum.png') }}" alt="Organ rektum">
+                    </div>
+                    <h3>Rektum</h3>
+                    <p>
+                        Bagian akhir saluran pencernaan sebelum feses
+                        dikeluarkan melalui anus.
+                    </p>
+                </article>
+
+            </div>
+
+            <!-- ORGAN TAMBAHAN -->
+            <div class="organ-tambahan">
+                <h3>Organ dan Kelenjar yang Turut Berperan</h3>
+
+                <p>
+                    Selain saluran pencernaan, terdapat organ dan kelenjar
+                    yang turut berperan dalam proses pencernaan makanan.
+                </p>
+
+                <div class="daftar-organ">
+                    <span>Kelenjar Ludah</span>
+                    <span>Hati</span>
+                    <span>Pankreas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFORMASI PENTING -->
+        <section class="penting">
+            <h3>Hal Penting yang Perlu Diingat!</h3>
+
+            <p>
+                Setiap organ memiliki peran dalam sistem pencernaan.
+                Organ-organ tersebut saling berkaitan sehingga proses
+                pencernaan makanan dapat berlangsung secara berurutan.
+            </p>
+        </section>
+
+        <!-- NAVIGASI -->
+        <div class="navigasi-materi">
+
+            {% if request.args.get('dari') == 'hasil' and request.args.get('jalur') == 'pendamping' %}
+
+                <a href="/materi/1?dari=hasil&jalur=pendamping" class="tombol tombol-hasil">
+                    Materi Sebelumnya
+                </a>
+
+                <a href="/materi/3?dari=hasil&jalur=pendamping" class="tombol tombol-hasil">
+                    Materi Selanjutnya
+                </a>
+
+            {% elif request.args.get('dari') == 'hasil' %}
+
+                <a href="/hasil" class="tombol tombol-hasil">
+                    Kembali ke Hasil Pembelajaran
+                </a>
+
+            {% else %}
+
+                <a href="/materi/1" class="tombol">
+                    Materi Sebelumnya
+                </a>
+
+                <a href="/materi/3" class="tombol">
+                    Materi Selanjutnya
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+    <footer>
+        EduDigest | Ruang Belajar Adaptif Kelas VIII
+    </footer>
+
+</body>
+</html>

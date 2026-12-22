@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Sistem Pencernaan - EduDigest</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f3f7fc;
+            color: #26364a;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .judul {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .judul h1 {
+            color: #2865b8;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .tujuan {
+            background: white;
+            padding: 24px 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000c;
+            margin-bottom: 30px;
+        }
+
+        .tujuan h2 {
+            color: #3978d4;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .tujuan p {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .tujuan ul {
+            padding-left: 22px;
+        }
+
+        .tujuan li {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 4px;
+        }
+
+        .daftar-materi {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .materi-card {
+            background: rgb(255, 255, 255);
+            padding: 25px 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000c;
+            display: flex;
+            flex-direction: column;
+            min-height: 225px;
+            transition: 0.2s;
+        }
+
+        .materi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px #00000015;
+        }
+
+        .nomor {
+            color: #3978d4;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .materi-card h3 {
+            color: #2865b8;
+            font-size: 18px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .materi-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #617086;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .tombol {
+            display: inline-block;
+            background: #3978d4;
+            color: white;
+            padding: 10px 17px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .tombol:hover {
+            background: #2d62b0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 750px) {
+            .daftar-materi {
+                grid-template-columns: 1fr;
+            }
+
+            .materi-card {
+                min-height: auto;
+            }
+
+            .judul h1 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 25px auto;
+            }
+
+            .tujuan {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER DAN NAVIGASI -->
+    <header>
+        <div class="identitas">
+            <h2>EduDigest</h2>
+            <p>Media Pembelajaran Adaptif Ilmu Pengetahuan Alam (IPA)</p>
+        </div>
+
+        <nav>
+            <a href="/">Beranda</a>
+            <a href="/materi" class="aktif">Materi</a>
+            <a href="/kuis">Kuis</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- JUDUL MATERI -->
+        <section class="judul">
+            <h1>Materi Sistem Pencernaan Manusia</h1>
+        </section>
+
+        <!-- TUJUAN PEMBELAJARAN -->
+        <section class="tujuan">
+            <h2>Tujuan Pembelajaran</h2>
+
+            <p>
+                Setelah mempelajari materi sistem pencernaan manusia,
+                peserta didik diharapkan mampu:
+            </p>
+
+            <ul>
+                <li>Mengidentifikasi organ pencernaan dan fungsinya.</li>
+                <li>Mendeskripsikan proses pencernaan secara runtut.</li>
+                <li>Menjabarkan proses pencernaan makanan.</li>
+                <li>Menganalisis cara menjaga kesehatan organ pencernaan.</li>
+            </ul>
+        </section>
+
+        <!-- DAFTAR MATERI -->
+        <section class="daftar-materi">
+
+            <!-- MATERI 1 -->
+            <div class="materi-card">
+                <span class="nomor">MATERI 1</span>
+
+                <h3>Pengenalan Sistem Pencernaan</h3>
+
+                <p>
+                    Mengenal sistem pencernaan sebagai sistem organ
+                    yang berperan dalam mengolah makanan.
+                </p>
+
+                <a href="{{ url_for('materi_satu') }}" class="tombol">
+                    Pelajari Materi
+                </a>
+            </div>
+
+            <!-- MATERI 2 -->
+            <div class="materi-card">
+                <span class="nomor">MATERI 2</span>
+
+                <h3>Organ dan Urutan Proses Pencernaan</h3>
+
+                <p>
+                    Mempelajari organ-organ pencernaan dan urutan
+                    perjalanan makanan dalam tubuh.
+                </p>
+
+                <a href="{{ url_for('materi_dua') }}" class="tombol">
+                    Pelajari Materi
+                </a>
+            </div>
+
+            <!-- MATERI 3 -->
+            <div class="materi-card">
+                <span class="nomor">MATERI 3</span>
+
+                <h3>Proses Pencernaan Mekanik, Kimiawi, dan Menjaga Kesehatan Sistem Pencernaan</h3>
+
+                <p>
+                    Memahami proses pencernaan mekanik dan kimiawi 
+                    serta cara menjaga kesehatan sistem pencernaan.
+                </p>
+
+                <a href="{{ url_for('materi_tiga') }}" class="tombol">
+                    Pelajari Materi
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        EduDigest | Ruang Belajar Adaptif Kelas VIII
+    </footer>
+
+</body>
+</html>
